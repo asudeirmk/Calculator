@@ -1,0 +1,308 @@
+/* CSS Variables for theming */
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-calculator: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --btn-number: rgba(255, 255, 255, 0.15);
+    --btn-number-hover: rgba(255, 255, 255, 0.25);
+    --btn-operator: #ff6b6b;
+    --btn-operator-hover: #ff5252;
+    --btn-function: rgba(255, 255, 255, 0.1);
+    --btn-function-hover: rgba(255, 255, 255, 0.2);
+    --btn-equals: #4ecdc4;
+    --btn-equals-hover: #3dbdb5;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --border: 1px solid rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Light theme */
+[data-theme="light"] {
+    --bg-primary: #e8e8e8;
+    --bg-secondary: #f0f0f0;
+    --bg-calculator: rgba(255, 255, 255, 0.8);
+    --text-primary: #1a1a2e;
+    --text-secondary: rgba(26, 26, 46, 0.7);
+    --btn-number: rgba(26, 26, 46, 0.1);
+    --btn-number-hover: rgba(26, 26, 46, 0.2);
+    --btn-operator: #ff6b6b;
+    --btn-operator-hover: #ff5252;
+    --btn-function: rgba(26, 26, 46, 0.08);
+    --btn-function-hover: rgba(26, 26, 46, 0.15);
+    --btn-equals: #4ecdc4;
+    --btn-equals-hover: #3dbdb5;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --border: 1px solid rgba(26, 26, 46, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(26, 26, 46, 0.1);
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-primary);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(78, 205, 196, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(255, 107, 107, 0.15) 0px, transparent 50%);
+    transition: background 0.3s ease;
+    padding: 20px;
+}
+
+/* Calculator container */
+.calculator {
+    width: 100%;
+    max-width: 380px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+/* Header with theme toggle */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.theme-toggle {
+    background: var(--btn-function);
+    border: var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background: var(--btn-function-hover);
+    transform: scale(1.05);
+}
+
+.theme-toggle .sun-icon {
+    display: none;
+}
+
+.theme-toggle .moon-icon {
+    display: block;
+}
+
+[data-theme="light"] .theme-toggle .sun-icon {
+    display: block;
+}
+
+[data-theme="light"] .theme-toggle .moon-icon {
+    display: none;
+}
+
+/* Display screen */
+.display {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: var(--border);
+}
+
+.previous-operand {
+    font-size: 14px;
+    color: var(--text-secondary);
+    min-height: 20px;
+    margin-bottom: 4px;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.current-operand {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-wrap: break-word;
+    word-break: break-all;
+    transition: color 0.3s ease;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Button base styles */
+.btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    border: none;
+    border-radius: 16px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.btn:active::before {
+    width: 200px;
+    height: 200px;
+}
+
+/* Number buttons */
+.number {
+    background: var(--btn-number);
+    color: var(--text-primary);
+}
+
+.number:hover {
+    background: var(--btn-number-hover);
+    transform: translateY(-2px);
+}
+
+.number:active {
+    transform: translateY(0);
+}
+
+/* Operator buttons */
+.operator {
+    background: var(--btn-operator);
+    color: white;
+}
+
+.operator:hover {
+    background: var(--btn-operator-hover);
+    transform: translateY(-2px);
+}
+
+.operator:active {
+    transform: translateY(0);
+}
+
+/* Function buttons (C, ⌫, %) */
+.function {
+    background: var(--btn-function);
+    color: var(--text-primary);
+    font-size: 20px;
+}
+
+.function:hover {
+    background: var(--btn-function-hover);
+    transform: translateY(-2px);
+}
+
+.function:active {
+    transform: translateY(0);
+}
+
+/* Equals button */
+.equals {
+    background: var(--btn-equals);
+    color: white;
+    font-size: 24px;
+}
+
+.equals:hover {
+    background: var(--btn-equals-hover);
+    transform: translateY(-2px);
+}
+
+.equals:active {
+    transform: translateY(0);
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .calculator {
+        max-width: 100%;
+        padding: 16px;
+    }
+    
+    .btn {
+        padding: 14px;
+        font-size: 18px;
+    }
+    
+    .current-operand {
+        font-size: 28px;
+    }
+    
+    .display {
+        padding: 16px;
+        min-height: 80px;
+    }
+}
+
+@media (max-width: 360px) {
+    .buttons {
+        gap: 8px;
+    }
+    
+    .btn {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+
+/* Animation for button press */
+@keyframes press {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.btn.pressed {
+    animation: press 0.15s ease;
+}
+
+/* Smooth display update animation */
+.current-operand {
+    transition: all 0.15s ease;
+}
+
+.current-operand.updated {
+    transform: scale(1.02);
+}
